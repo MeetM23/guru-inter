@@ -23,9 +23,9 @@ export default function AgroCommoditiesPage() {
       />
 
       {/* 1. 3 Large Product Cards */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14">
+          <div className="mb-9 md:mb-14">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               PRIMARY COMMODITY LINES
             </span>
@@ -37,7 +37,7 @@ export default function AgroCommoditiesPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="snap-rail md:grid md:grid-cols-1 lg:grid-cols-3 md:gap-8">
             {commodities.map((item) => (
               <div
                 key={item.id}
@@ -107,9 +107,9 @@ export default function AgroCommoditiesPage() {
       </section>
 
       {/* 2. Specs Table */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14">
+          <div className="mb-9 md:mb-14">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               STANDARDIZED PARAMETERS
             </span>
@@ -153,9 +153,9 @@ export default function AgroCommoditiesPage() {
       </section>
 
       {/* 3. Sourcing -> Quality -> Dispatch Process */}
-      <section id="dispatch" className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section id="dispatch" className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14">
+          <div className="mb-9 md:mb-14">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               SUPPLY CHAIN INTEGRITY
             </span>
@@ -167,11 +167,11 @@ export default function AgroCommoditiesPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="snap-rail md:grid md:grid-cols-4 md:gap-6">
             {commodityProcess.map((step) => (
               <div
                 key={step.step}
-                className="bg-white rounded-[24px] border border-[#E5E3DC] p-8 flex flex-col justify-between"
+                className="bg-white rounded-[24px] border border-[#E5E3DC] p-6 md:p-8 flex flex-col justify-between"
               >
                 <div>
                   <span className="text-[26px] text-[#111111]/40 block mb-4 font-mono">
@@ -191,9 +191,9 @@ export default function AgroCommoditiesPage() {
       </section>
 
       {/* 4. Seasonality Strip */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14">
+          <div className="mb-9 md:mb-14">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               MANDI CALENDAR
             </span>
@@ -205,11 +205,12 @@ export default function AgroCommoditiesPage() {
             </h2>
           </div>
 
-          <div className="bg-white rounded-[24px] border border-[#E5E3DC] p-8 md:p-10 shadow-xs">
-            <div className="grid grid-cols-12 gap-2 text-center text-[15px] mb-4">
+          <div className="bg-white rounded-[24px] border border-[#E5E3DC] p-5 sm:p-8 md:p-10 shadow-xs">
+            <div className="grid grid-cols-12 gap-1 sm:gap-2 text-center text-[12px] sm:text-[15px] mb-4">
               {seasonality.map((s) => (
                 <div key={s.month} className="font-mono text-[#111111] font-medium">
-                  {s.month}
+                  <span className="sm:hidden">{s.month[0]}</span>
+                  <span className="hidden sm:inline">{s.month}</span>
                 </div>
               ))}
             </div>
@@ -219,7 +220,7 @@ export default function AgroCommoditiesPage() {
               <div className="text-[15px] text-[#111111] font-medium mb-2">
                 Cumin Seeds (Jeera) — Peak Arrivals: Feb to Apr
               </div>
-              <div className="grid grid-cols-12 gap-2">
+              <div className="grid grid-cols-12 gap-1 sm:gap-2">
                 {seasonality.map((s) => (
                   <div
                     key={`c-${s.month}`}
@@ -227,7 +228,7 @@ export default function AgroCommoditiesPage() {
                       s.cumin ? "bg-[#111111] text-white text-[12px] flex items-center justify-center" : "bg-[#FAF9F5]"
                     }`}
                   >
-                    {s.cumin ? "Peak" : ""}
+                    <span className="hidden sm:inline">{s.cumin ? "Peak" : ""}</span>
                   </div>
                 ))}
               </div>
@@ -238,7 +239,7 @@ export default function AgroCommoditiesPage() {
               <div className="text-[15px] text-[#111111] font-medium mb-2">
                 Black Gram (Urad) — Peak Arrivals: Sep to Nov
               </div>
-              <div className="grid grid-cols-12 gap-2">
+              <div className="grid grid-cols-12 gap-1 sm:gap-2">
                 {seasonality.map((s) => (
                   <div
                     key={`u-${s.month}`}
@@ -246,7 +247,7 @@ export default function AgroCommoditiesPage() {
                       s.urad ? "bg-[#111111] text-white text-[12px] flex items-center justify-center" : "bg-[#FAF9F5]"
                     }`}
                   >
-                    {s.urad ? "Peak" : ""}
+                    <span className="hidden sm:inline">{s.urad ? "Peak" : ""}</span>
                   </div>
                 ))}
               </div>
@@ -257,7 +258,7 @@ export default function AgroCommoditiesPage() {
               <div className="text-[15px] text-[#111111] font-medium mb-2">
                 Tuwar Dal (Pigeon Pea) — Peak Arrivals: Dec to Feb
               </div>
-              <div className="grid grid-cols-12 gap-2">
+              <div className="grid grid-cols-12 gap-1 sm:gap-2">
                 {seasonality.map((s) => (
                   <div
                     key={`t-${s.month}`}
@@ -265,7 +266,7 @@ export default function AgroCommoditiesPage() {
                       s.tuwar ? "bg-[#111111] text-white text-[12px] flex items-center justify-center" : "bg-[#FAF9F5]"
                     }`}
                   >
-                    {s.tuwar ? "Peak" : ""}
+                    <span className="hidden sm:inline">{s.tuwar ? "Peak" : ""}</span>
                   </div>
                 ))}
               </div>
@@ -275,9 +276,9 @@ export default function AgroCommoditiesPage() {
       </section>
 
       {/* 5. FAQ Accordion */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14 text-center max-w-[700px] mx-auto">
+          <div className="mb-9 md:mb-14 text-center max-w-[700px] mx-auto">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               COMMODITY FAQ
             </span>
@@ -327,7 +328,7 @@ export default function AgroCommoditiesPage() {
       </section>
 
       {/* 6. Closing CTA -> /contact?division=agro */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2]">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="bg-[#111111] rounded-[32px] text-white p-8 md:p-16 text-center">
             <div className="max-w-[720px] mx-auto">

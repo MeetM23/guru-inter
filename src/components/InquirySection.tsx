@@ -45,11 +45,11 @@ export default function InquirySection({
   };
 
   return (
-    <section id="inquiry" className="py-[88px] md:py-[140px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+    <section id="inquiry" className="py-14 md:py-[140px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8">
         {/* Large Warm Parchment Card: padding 40px, radius 24px */}
-        <div className="bg-[#EFECE6] border border-[#E0DCD3] rounded-[24px] p-7 md:p-12 shadow-[0_4px_25px_rgba(23,16,13,0.03)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="bg-[#EFECE6] border border-[#E0DCD3] rounded-[24px] p-5 sm:p-7 md:p-12 shadow-[0_4px_25px_rgba(23,16,13,0.03)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             {/* Left Column: Narrative & Contact details */}
             <div className="lg:col-span-5 space-y-6">
               <div className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em]">
@@ -68,7 +68,7 @@ export default function InquirySection({
                 Tell us what you&apos;re working on. Our desk connects your property mandate or commodity requirement with the right next conversation.
               </p>
 
-              <div className="pt-4 space-y-5">
+              <div className="pt-2 md:pt-4 space-y-3 md:space-y-5">
                 <div>
                   <div className="text-[14px] label-uppercase text-[#1A1A1A]/60 mb-1 tracking-[0.06em]">
                     DIRECT DESK
@@ -118,11 +118,11 @@ export default function InquirySection({
                   <label className="block text-[16px] text-[#1A1A1A]/75 mb-2.5">
                     Choose your division
                   </label>
-                  <div className="grid grid-cols-2 gap-3 p-1.5 bg-[#E2DED5] rounded-full">
+                  <div className="grid grid-cols-2 gap-1.5 sm:gap-3 p-1.5 bg-[#E2DED5] rounded-full">
                     <button
                       type="button"
                       onClick={() => setDivision("property")}
-                      className={`h-[48px] rounded-full text-[16px] transition-all min-h-[44px] flex items-center justify-center gap-2 cursor-pointer ${
+                      className={`h-[48px] rounded-full text-[16px] transition-all min-h-[44px] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-[14px] sm:text-[16px] leading-tight px-1 ${
                         division === "property"
                           ? "bg-white text-[#111111] shadow-xs"
                           : "text-[#1A1A1A]/70 hover:text-[#111111]"
@@ -139,7 +139,7 @@ export default function InquirySection({
                     <button
                       type="button"
                       onClick={() => setDivision("agro")}
-                      className={`h-[48px] rounded-full text-[16px] transition-all min-h-[44px] flex items-center justify-center gap-2 cursor-pointer ${
+                      className={`h-[48px] rounded-full text-[16px] transition-all min-h-[44px] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-[14px] sm:text-[16px] leading-tight px-1 ${
                         division === "agro"
                           ? "bg-white text-[#111111] shadow-xs"
                           : "text-[#1A1A1A]/70 hover:text-[#111111]"

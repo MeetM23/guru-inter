@@ -15,10 +15,10 @@ export default function Marquee() {
   ];
 
   return (
-    <section className="w-full bg-[#F7F6F2] pt-2 pb-[120px] select-none">
+    <section className="w-full bg-[#F7F6F2] pt-2 pb-12 md:pb-[120px] select-none">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8">
         {/* Label above: 16px, 60% opacity, margin-bottom 40px */}
-        <p className="text-[16px] text-[#1A1A1A]/60 text-center mb-10 tracking-normal">
+        <p className="text-[16px] text-[#1A1A1A]/60 text-center mb-7 md:mb-10 tracking-normal text-balance">
           Trusted by buyers, lenders and mandis across Gujarat
         </p>
 

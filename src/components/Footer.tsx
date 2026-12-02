@@ -21,14 +21,14 @@ export default function Footer() {
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#2B545E]/85 via-black/20 to-black/65 pointer-events-none" />
 
       {/* Top 6 Navigation Columns */}
-      <div className="relative z-10 max-w-[1280px] mx-auto w-full px-5 md:px-8 pt-28 sm:pt-32 lg:pt-36">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-10">
+      <div className="relative z-10 max-w-[1280px] mx-auto w-full px-5 md:px-8 pt-24 sm:pt-32 lg:pt-36">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-9 sm:gap-8 lg:gap-10">
           {/* Column 1: Property Finance */}
           <div>
-            <h4 className="text-[16px] text-white/55 tracking-[0.06em] uppercase mb-4 sm:mb-5">
+            <h4 className="text-[12px] sm:text-[16px] text-white/55 tracking-[0.08em] sm:tracking-[0.06em] uppercase mb-3 sm:mb-5">
               Property Finance
             </h4>
-            <ul className="text-[17px] leading-[2] text-white/90">
+            <ul className="text-[15px] sm:text-[17px] leading-[1.35] sm:leading-[2] space-y-3 sm:space-y-0 text-white/90">
               <li>
                 <Link href="/property-finance#term-loans" className="hover:text-white transition-colors block">
                   Industrial Term Loans
@@ -54,10 +54,10 @@ export default function Footer() {
 
           {/* Column 2: Possession & Tenders */}
           <div>
-            <h4 className="text-[16px] text-white/55 tracking-[0.06em] uppercase mb-4 sm:mb-5">
+            <h4 className="text-[12px] sm:text-[16px] text-white/55 tracking-[0.08em] sm:tracking-[0.06em] uppercase mb-3 sm:mb-5">
               Possession &amp; Tenders
             </h4>
-            <ul className="text-[17px] leading-[2] text-white/90">
+            <ul className="text-[15px] sm:text-[17px] leading-[1.35] sm:leading-[2] space-y-3 sm:space-y-0 text-white/90">
               <li>
                 <Link href="/property-finance#sarfaesi" className="hover:text-white transition-colors block">
                   SARFAESI Resolutions
@@ -83,10 +83,10 @@ export default function Footer() {
 
           {/* Column 3: Agro Commodities */}
           <div>
-            <h4 className="text-[16px] text-white/55 tracking-[0.06em] uppercase mb-4 sm:mb-5">
+            <h4 className="text-[12px] sm:text-[16px] text-white/55 tracking-[0.08em] sm:tracking-[0.06em] uppercase mb-3 sm:mb-5">
               Agro Commodities
             </h4>
-            <ul className="text-[17px] leading-[2] text-white/90">
+            <ul className="text-[15px] sm:text-[17px] leading-[1.35] sm:leading-[2] space-y-3 sm:space-y-0 text-white/90">
               <li>
                 <Link href="/agro-commodities#cumin-seeds" className="hover:text-white transition-colors block">
                   Cumin Seeds (99.5%)
@@ -112,10 +112,10 @@ export default function Footer() {
 
           {/* Column 4: Sourcing Hubs */}
           <div>
-            <h4 className="text-[16px] text-white/55 tracking-[0.06em] uppercase mb-4 sm:mb-5">
+            <h4 className="text-[12px] sm:text-[16px] text-white/55 tracking-[0.08em] sm:tracking-[0.06em] uppercase mb-3 sm:mb-5">
               Operating Hubs
             </h4>
-            <ul className="text-[17px] leading-[2] text-white/90">
+            <ul className="text-[15px] sm:text-[17px] leading-[1.35] sm:leading-[2] space-y-3 sm:space-y-0 text-white/90">
               <li>
                 <span className="text-white/85">Gujarat Industrial Estates</span>
               </li>
@@ -133,10 +133,10 @@ export default function Footer() {
 
           {/* Column 5: Company */}
           <div>
-            <h4 className="text-[16px] text-white/55 tracking-[0.06em] uppercase mb-4 sm:mb-5">
+            <h4 className="text-[12px] sm:text-[16px] text-white/55 tracking-[0.08em] sm:tracking-[0.06em] uppercase mb-3 sm:mb-5">
               Company
             </h4>
-            <ul className="text-[17px] leading-[2] text-white/90">
+            <ul className="text-[15px] sm:text-[17px] leading-[1.35] sm:leading-[2] space-y-3 sm:space-y-0 text-white/90">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors block">
                   About the Firm
@@ -160,16 +160,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 6: Direct Desk */}
-          <div>
-            <h4 className="text-[16px] text-white/55 tracking-[0.06em] uppercase mb-4 sm:mb-5">
+          {/* Column 6: Direct Desk (first + full-width card on mobile) */}
+          <div className="order-first col-span-2 rounded-2xl bg-black/25 backdrop-blur-sm p-5 sm:order-none sm:col-span-1 sm:rounded-none sm:bg-transparent sm:backdrop-blur-none sm:p-0">
+            <h4 className="text-[12px] sm:text-[16px] text-white/55 tracking-[0.08em] sm:tracking-[0.06em] uppercase mb-3 sm:mb-5">
               Direct Desk
             </h4>
-            <ul className="text-[17px] leading-[2] text-white/90">
+            <ul className="text-[15px] sm:text-[17px] leading-[1.35] sm:leading-[2] space-y-3 sm:space-y-0 text-white/90">
               <li>
                 <a
                   href="tel:+919428111775"
-                  className="hover:text-white transition-colors inline-flex items-center gap-2 group"
+                  className="hover:text-white transition-colors inline-flex items-center gap-2 group min-h-[40px]"
                 >
                   <InteractiveIcon icon={Phone} mode="hover" size={16} className="opacity-80" />
                   <span>+91 94281 11775</span>
@@ -181,7 +181,7 @@ export default function Footer() {
                   href="https://wa.me/919106571342"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors inline-flex items-center gap-2 group"
+                  className="hover:text-white transition-colors inline-flex items-center gap-2 group min-h-[40px]"
                 >
                   <InteractiveIcon icon={MessageCircle} mode="hover" size={16} className="opacity-80" />
                   <span>WhatsApp: 91065 71342</span>
@@ -191,13 +191,13 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:jadavnaresh1982@gmail.com"
-                  className="hover:text-white transition-colors inline-flex items-center gap-2 text-[15px] break-all pt-1 opacity-80 hover:opacity-100 group"
+                  className="hover:text-white transition-colors inline-flex items-center gap-2 text-[15px] sm:break-all break-words pt-1 opacity-80 hover:opacity-100 group"
                 >
                   <InteractiveIcon icon={Mail} mode="hover" size={16} className="shrink-0" />
                   <span>jadavnaresh1982@gmail.com</span>
                 </a>
               </li>
-              <li className="pt-2 text-[14px] leading-snug text-white/75">
+              <li className="pt-1 sm:pt-2 text-[14px] leading-snug text-white/75">
                 17, Yogiraj Complex, At &amp; Ta. Mandal, Dist. Ahmedabad - 382130, Gujarat
               </li>
             </ul>
@@ -212,8 +212,8 @@ export default function Footer() {
       <div className="relative z-10 w-full px-5 md:px-8 pb-8 pt-4">
         <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center justify-between text-[14px] sm:text-[15px] text-white/95 gap-4">
           {/* Left: Copyright & Legal links */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-center md:text-left">
-            <span className="text-white">&copy; Guru International 2026</span>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 sm:gap-6 text-center md:text-left">
+            <span className="text-white w-full text-center md:w-auto md:text-left">&copy; Guru International 2026</span>
             <Link href="/about#principles" className="hover:text-white transition-colors underline-offset-4 hover:underline">
               Statutory Due Diligence
             </Link>

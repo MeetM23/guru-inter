@@ -29,7 +29,7 @@ export default function AboutPage() {
       />
 
       {/* Section 1: Story */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-5">
@@ -68,9 +68,9 @@ export default function AboutPage() {
       </section>
 
       {/* Section 2: Values (4 Cards) */}
-      <section id="values" className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section id="values" className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14 text-center max-w-[700px] mx-auto">
+          <div className="mb-9 md:mb-14 text-center max-w-[700px] mx-auto">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               MISSION &amp; VALUES
             </span>
@@ -82,12 +82,12 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="snap-rail md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
             {about.values.map((val, idx) => (
               <div
                 key={val.title}
                 data-icon-trigger
-                className="group bg-white rounded-[24px] border border-[#E5E3DC] p-8 flex flex-col justify-between shadow-[0_4px_20px_rgba(23,16,13,0.02)] hover:border-[#B2AFAE] transition-all cursor-pointer"
+                className="group bg-white rounded-[24px] border border-[#E5E3DC] p-6 md:p-8 flex flex-col justify-between shadow-[0_4px_20px_rgba(23,16,13,0.02)] hover:border-[#B2AFAE] transition-all cursor-pointer"
               >
                 <div>
                   <div className="w-12 h-12 rounded-full bg-[#FAF9F5] border border-[#E5E3DC] flex items-center justify-center mb-6 text-[#111111] group-hover:bg-[#111111] group-hover:text-white transition-colors duration-200">
@@ -111,9 +111,9 @@ export default function AboutPage() {
       </section>
 
       {/* Section 3: Timeline */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-16">
+          <div className="mb-9 md:mb-16">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               DESK EVOLUTION
             </span>
@@ -125,11 +125,11 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+          <div className="snap-rail md:grid md:grid-cols-5 md:gap-6 relative">
             {about.milestones.map((milestone, idx) => (
               <div
                 key={milestone.title}
-                className="bg-white rounded-[20px] border border-[#E5E3DC] p-6 relative flex flex-col justify-between"
+                className="bg-white rounded-[20px] border border-[#E5E3DC] p-5 md:p-6 relative flex flex-col justify-between"
               >
                 <div>
                   <div className="text-[26px] text-[#111111] mb-2 font-mono">
@@ -152,7 +152,7 @@ export default function AboutPage() {
       </section>
 
       {/* Section 4: Leadership Card & Operating Principles */}
-      <section id="principles" className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section id="principles" className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Leadership desk card */}
@@ -220,7 +220,7 @@ export default function AboutPage() {
       </section>
 
       {/* Section 5: Closing CTA Band */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2]">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="relative overflow-hidden rounded-[32px] bg-[#111111] text-white p-8 md:p-16 text-center">
             <div className="relative z-10 max-w-[700px] mx-auto">

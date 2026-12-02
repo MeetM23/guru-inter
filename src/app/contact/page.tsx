@@ -41,7 +41,7 @@ export default function ContactPage() {
       />
 
       {/* 1. Contact Cards Grid */}
-      <section className="py-[88px] md:py-[100px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[100px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Phone Card */}
@@ -147,9 +147,9 @@ export default function ContactPage() {
       </Suspense>
 
       {/* 3. Short "what happens after you submit" 3-step strip */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14">
+          <div className="mb-9 md:mb-14">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               INTAKE PROTOCOL
             </span>
@@ -166,7 +166,7 @@ export default function ContactPage() {
               <div
                 key={step.step}
                 data-icon-trigger
-                className="group bg-white rounded-[24px] border border-[#E5E3DC] p-8 flex flex-col justify-between shadow-xs hover:border-[#B2AFAE] transition-all cursor-pointer"
+                className="group bg-white rounded-[24px] border border-[#E5E3DC] p-6 md:p-8 flex flex-col justify-between shadow-xs hover:border-[#B2AFAE] transition-all cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -196,7 +196,7 @@ export default function ContactPage() {
       </section>
 
       {/* 4. Operating Hubs List + Embedded Google Map */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2]">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Hubs details */}
