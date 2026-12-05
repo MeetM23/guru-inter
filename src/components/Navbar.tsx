@@ -43,6 +43,7 @@ export default function Navbar() {
     { label: "About", href: "/about" },
     { label: "Property Finance", href: "/property-finance" },
     { label: "Agro Commodities", href: "/agro-commodities" },
+    { label: "Metal Scrap", href: "/metal-scrap" },
     { label: "Contact", href: "/contact" },
   ];
 
@@ -62,7 +63,7 @@ export default function Navbar() {
           </div>
 
           {/* Center: Nav links 16px, gap 36px, colour at 80% opacity, with active indicator */}
-          <div className="hidden md:flex items-center gap-9">
+          <div className="hidden lg:flex items-center gap-9">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -82,7 +83,7 @@ export default function Navbar() {
           </div>
 
           {/* Right: Contact Desk button 16px, padding 12px 22px */}
-          <div className="hidden md:flex items-center">
+          <div className="hidden lg:flex items-center">
             <Link
               href="/contact"
               className="bg-[#111111] hover:bg-[#333333] text-white text-[16px] px-[22px] py-[12px] rounded-full transition-colors duration-150 min-h-[44px] inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-xs group"
@@ -98,7 +99,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Hamburger Button */}
-          <div className="md:hidden flex items-center">
+          <div className="lg:hidden flex items-center">
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="p-2 text-[#1A1A1A] hover:bg-black/5 rounded-full min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors cursor-pointer"
@@ -116,7 +117,7 @@ export default function Navbar() {
 
       {/* Mobile Full-Screen Menu (Links 28px) */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 bg-[#F7F6F2] md:hidden flex flex-col justify-between px-6 pt-6 pb-12 animate-duna-fade-up overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#F7F6F2] lg:hidden flex flex-col justify-between px-6 pt-6 pb-12 animate-duna-fade-up overflow-y-auto">
           {/* Header row in mobile menu */}
           <div className="flex items-center justify-between h-16">
             <Logo size="md" variant="default" onClick={() => setMobileOpen(false)} />

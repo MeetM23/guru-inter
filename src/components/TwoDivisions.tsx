@@ -7,10 +7,10 @@ import { ArrowUpRight } from "pulsoicon-react";
 
 export default function TwoDivisions() {
   return (
-    <section id="divisions" className="py-[88px] md:py-[140px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+    <section id="divisions" className="py-14 md:py-[140px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8">
         {/* Section Header */}
-        <div className="mb-16">
+        <div className="mb-9 md:mb-16">
           <div className="text-[16px] label-uppercase text-[#1A1A1A]/60 mb-4 tracking-[0.06em]">
             TWO DIVISIONS, ONE ACCOUNTABLE DESK
           </div>
@@ -33,7 +33,7 @@ export default function TwoDivisions() {
         </div>
 
         {/* 3 Bento Cards: padding 40px, radius 24px, index 16px, title 26px, body 18px, links 17px */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="snap-rail-lg lg:grid lg:grid-cols-3 lg:gap-8">
           {/* Card 01: Commercial Finance */}
           <div data-icon-trigger className="group bg-white rounded-[24px] border border-[#E5E3DC] p-7 md:p-10 flex flex-col justify-between shadow-[0_4px_24px_rgba(23,16,13,0.02)] hover:shadow-[0_12px_36px_rgba(23,16,13,0.06)] hover:border-[#B2AFAE] transition-all duration-300">
             <div>
@@ -52,16 +52,16 @@ export default function TwoDivisions() {
                 Finance
               </h3>
 
-              <p className="text-[18px] text-[#1A1A1A]/75 leading-[1.65] mb-8">
+              <p className="text-[17px] md:text-[18px] text-[#1A1A1A]/75 leading-[1.6] mb-6 md:mb-8">
                 Structured funding for industrial units, commercial property and income-generating assets across Gujarat.
               </p>
 
               {/* Inner Process Strip */}
-              <div className="bg-[#FAF9F5] border border-[#E5E3DC] rounded-[16px] p-4 sm:p-5 mb-8 overflow-hidden">
+              <div className="bg-[#FAF9F5] border border-[#E5E3DC] rounded-[16px] p-4 sm:p-5 mb-6 md:mb-8 overflow-hidden">
                 <div className="text-[14px] label-uppercase text-[#1A1A1A]/60 mb-3 tracking-[0.06em]">
                   ASSET-LED FINANCE
                 </div>
-                <div className="flex items-center justify-between gap-1 text-[14px] text-[#1A1A1A]">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-[14px] text-[#1A1A1A]">
                   <span className="px-2 py-1 bg-white border border-[#E5E3DC] rounded text-center shrink-0">
                     Asset review
                   </span>
@@ -103,12 +103,12 @@ export default function TwoDivisions() {
                 &amp; Possession
               </h3>
 
-              <p className="text-[18px] text-[#1A1A1A]/75 leading-[1.65] mb-8">
+              <p className="text-[17px] md:text-[18px] text-[#1A1A1A]/75 leading-[1.6] mb-6 md:mb-8">
                 Navigate SARFAESI possession matters, government tenders, and e-auction properties with a coordinated resolution desk.
               </p>
 
               {/* Inner Process Strip */}
-              <div className="bg-[#FAF9F5] border border-[#E5E3DC] rounded-[16px] p-5 mb-8">
+              <div className="bg-[#FAF9F5] border border-[#E5E3DC] rounded-[16px] p-4 sm:p-5 mb-6 md:mb-8">
                 <div className="text-[14px] label-uppercase text-[#1A1A1A]/60 mb-3 tracking-[0.06em]">
                   RESOLUTION WORKFLOW
                 </div>
@@ -148,19 +148,19 @@ export default function TwoDivisions() {
                 Commodities
               </h3>
 
-              <p className="text-[18px] text-[#1A1A1A]/75 leading-[1.65] mb-8">
+              <p className="text-[17px] md:text-[18px] text-[#1A1A1A]/75 leading-[1.6] mb-6 md:mb-8">
                 Verified bulk sourcing of Cumin Seeds, Black Gram (Urad), and Tuwar (Pigeon Peas) from established APMC mandis.
               </p>
 
               {/* Inner Metric Box */}
-              <div className="bg-[#FAF9F5] border border-[#E5E3DC] rounded-[16px] p-5 mb-8 flex items-baseline justify-between">
+              <div className="bg-[#FAF9F5] border border-[#E5E3DC] rounded-[16px] p-4 sm:p-5 mb-6 md:mb-8 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
                 <div>
                   <div className="text-[32px] text-[#1A1A1A] leading-none mb-1">
                     99.5%
                   </div>
                   <div className="text-[14px] text-[#1A1A1A]/60">APMC UNJHA · BULK SOURCING</div>
                 </div>
-                <div className="text-right text-[14px] text-[#1A1A1A]/65">
+                <div className="sm:text-right text-[14px] text-[#1A1A1A]/65">
                   CUMIN SEEDS <br />
                   SORTEX GRADE
                 </div>

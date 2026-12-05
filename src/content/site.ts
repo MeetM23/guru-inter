@@ -58,6 +58,23 @@ export interface HubItem {
   coordinates: { x: number; y: number }; // Relative percentage for map
 }
 
+export interface MetalScrapItem {
+  id: string;
+  metal: "iron" | "copper";
+  name: string;
+  code: string;
+  origin: string;
+  hsn: string;
+  description: string;
+  specs: {
+    grade: string;
+    purity: string;
+    contamination: string;
+    sizing: string;
+    moq: string;
+  };
+}
+
 export const siteContent = {
   // Principal & Desk Information
   company: {
@@ -588,6 +605,168 @@ export const siteContent = {
       step: "04",
       title: "Close & Dispatch",
       description: "Executing formal loan sanction agreements, or weighbridge-certified dispatch with transit insurance.",
+    },
+  ],
+
+  // Metal Scrap Trading (Iron & Copper)
+  metalScrap: [
+    {
+      id: "hms-1-2",
+      metal: "iron",
+      name: "HMS 1 & HMS 2 (Heavy Melting Scrap)",
+      code: "ISRI 200 – 206",
+      origin: "GIDC Dismantling & Alang Yards, Gujarat",
+      hsn: "HSN 7204",
+      description:
+        "Prepared heavy structural steel, girders, I-beams, industrial plates, and plant machinery scrap sized for induction and electric arc furnaces. Segregated by thickness (6mm+ HMS 1 and 3–6mm HMS 2) with minimal rust and zero sealed cylinders.",
+      specs: {
+        grade: "HMS 1 (80%) / HMS 2 (20%)",
+        purity: "98.5%+ Fe Recovery",
+        contamination: "< 1.5% Mill Scale / Dirt",
+        sizing: "≤ 1500mm × 500mm Furnace Cut",
+        moq: "20 Metric Tonnes",
+      },
+    },
+    {
+      id: "ms-crc-turning",
+      metal: "iron",
+      name: "MS Punching, CRCA & Turning Scrap",
+      code: "ISRI 208 – 211 / Domestic CRCA",
+      origin: "Sanand, Rajkot & Ahmedabad Auto Clusters",
+      hsn: "HSN 7204",
+      description:
+        "Clean sheet-metal punching off-cuts, laser-cutting skeletons, CRCA bundles, and dry lathe turnings/borings sourced directly from engineering and automotive fabrication units for high-yield foundry melting.",
+      specs: {
+        grade: "CRCA Bundle / Loose Boring",
+        purity: "97.5% – 99.0% Yield",
+        contamination: "< 2.0% Cutting Oil / Moisture",
+        sizing: "Baled / Hydraulic Pressed",
+        moq: "15 Metric Tonnes",
+      },
+    },
+    {
+      id: "cast-iron-scrap",
+      metal: "iron",
+      name: "Cast Iron & Heavy Machinery Scrap",
+      code: "ISRI 252 – 257 (CI / Cupola)",
+      origin: "Rajkot & Ahmedabad Foundry Belts",
+      hsn: "HSN 7204",
+      description:
+        "Broken machine beds, heavy industrial castings, brake drums, and foundry returns free from non-ferrous inserts and excessive slag, tailored for cupola and SG iron foundries.",
+      specs: {
+        grade: "Clean Cast Iron (Grey / SG)",
+        purity: "97.0%+ Metallic Recovery",
+        contamination: "Zero Non-Ferrous Inserts",
+        sizing: "Broken ≤ 600mm Pieces",
+        moq: "15 Metric Tonnes",
+      },
+    },
+    {
+      id: "millberry-copper",
+      metal: "copper",
+      name: "Millberry / Bare Bright Copper Wire",
+      code: "ISRI Berry / Barley",
+      origin: "Electrical & Transformer Units, Gujarat",
+      hsn: "HSN 7404",
+      description:
+        "Uncoated, unalloyed, bright bare copper wire (>1.5mm gauge) stripped from power transmission lines and transformer windings. Completely free of insulation, tinning, solder, and surface oxidation.",
+      specs: {
+        grade: "Millberry Grade A (No. 1)",
+        purity: "99.9% Min Cu",
+        contamination: "Zero Insulation / Zero Oil",
+        sizing: "Hydraulic Bales / Coils",
+        moq: "1 Metric Tonne",
+      },
+    },
+    {
+      id: "birch-cliff-copper",
+      metal: "copper",
+      name: "Birch / Cliff Copper (No. 1 & No. 2)",
+      code: "ISRI Birch / Cliff",
+      origin: "Jamnagar, Vadodara & Vapi Industrial Belts",
+      hsn: "HSN 7404",
+      description:
+        "Clean copper busbars, industrial pipe/tube off-cuts, commutator segments, and lightly oxidized or burnt copper wire. Ideal for brass extruders, continuous casting rod plants, and alloy smelters.",
+      specs: {
+        grade: "No. 1 Busbar & No. 2 Wire",
+        purity: "96.0% – 99.0% Cu",
+        contamination: "< 1.0% Surface Oxide",
+        sizing: "Cut Lengths / Pressed Bales",
+        moq: "2 Metric Tonnes",
+      },
+    },
+    {
+      id: "armoured-copper-cable",
+      metal: "copper",
+      name: "Armoured Cable & Motor Winding Scrap",
+      code: "ICW / Transformer Coil Grade",
+      origin: "GIDC Plants & SARFAESI Asset Lots",
+      hsn: "HSN 7404",
+      description:
+        "Industrial PVC/XLPE armoured power cables, burnt/unburnt electric motor stators, and oil-cooled transformer copper windings, transacted on transparent net-copper recovery testing.",
+      specs: {
+        grade: "Insulated / Burnt Coil Lot",
+        purity: "55% – 85% Net Cu Recovery",
+        contamination: "PVC / XLPE / Resin Deducted",
+        sizing: "Drums / Coils / Loose Lots",
+        moq: "2 Metric Tonnes",
+      },
+    },
+  ] as MetalScrapItem[],
+
+  metalScrapProcess: [
+    {
+      step: "01",
+      title: "Yard & Plant Inspection",
+      description: "On-site assessment at GIDC factories, dismantling sites, or scrap yards with ferrous and non-ferrous lot segregation.",
+    },
+    {
+      step: "02",
+      title: "Assay & Recovery Check",
+      description: "Magnet and spark screening for steel grades, oil/moisture deduction, and sample recovery testing for copper lots.",
+    },
+    {
+      step: "03",
+      title: "Weighbridge & GST Billing",
+      description: "Electronic Dharam Kanta weighment, e-Way bill generation, and compliant GST tax invoicing (HSN 7204 / 7404).",
+    },
+    {
+      step: "04",
+      title: "Direct Mill Dispatch",
+      description: "Hydraulic tipper, trailer, or closed-body vehicle dispatch directly to induction furnaces, foundries, and copper smelters.",
+    },
+  ],
+
+  metalScrapFAQ: [
+    {
+      question: "What is the minimum order quantity (MOQ) for Iron vs. Copper scrap?",
+      answer:
+        "For ferrous iron scrap (HMS 1/2, MS punching, Cast Iron), our standard MOQ is 15 to 20 Metric Tonnes (one full truckload). For high-value non-ferrous copper scrap (Millberry, Birch/Cliff, or cable lots), we supply from 1 to 2 Metric Tonnes upward.",
+    },
+    {
+      question: "How is Copper scrap pricing benchmarked?",
+      answer:
+        "Copper scrap rates are linked daily to LME/MCX copper futures and domestic Mumbai-Ahmedabad spot parity, adjusted transparently for grade purity (e.g. 99.9% Millberry vs. No. 2 Birch/Cliff or net cable recovery percentage).",
+    },
+    {
+      question: "Do you provide full GST invoicing and e-Way bill documentation?",
+      answer:
+        "Yes. Every consignment is billed under registered GST with appropriate HSN codes (7204 for ferrous waste/scrap and 7404 for copper waste/scrap), electronic weighbridge slips, and e-Way bills.",
+    },
+    {
+      question: "Can you procure or liquidate scrap from factory dismantling or SARFAESI assets?",
+      answer:
+        "Yes. Leveraging our Property & Possession division, we evaluate and execute bulk industrial plant dismantling, obsolete machinery clearance, and bank-auctioned factory scrap lots across Gujarat.",
+    },
+    {
+      question: "How do you ensure zero hidden moisture, oil, or non-metallic weight?",
+      answer:
+        "All incoming and outgoing lots undergo physical random-bale inspection, magnet testing for ferrous separation, and mutually witnessed sample cutting or recovery checks prior to final weighbridge settlement.",
+    },
+    {
+      question: "Which industrial belts do you cover for pickup and delivery?",
+      answer:
+        "We actively operate across Ahmedabad, Sanand, Changodar, Chhatral, Mehsana, Rajkot, Jamnagar, Bhavnagar (Alang), Vadodara, Ankleshwar, and Vapi industrial corridors.",
     },
   ],
 

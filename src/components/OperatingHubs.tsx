@@ -10,9 +10,9 @@ export default function OperatingHubs() {
   const [activeHub, setActiveHub] = useState(0);
 
   return (
-    <section className="py-[88px] md:py-[140px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+    <section className="py-14 md:py-[140px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-        <div className="mb-16">
+        <div className="mb-9 md:mb-16">
           <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
             ON-THE-GROUND FOOTPRINT
           </span>
@@ -24,19 +24,19 @@ export default function OperatingHubs() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center">
           {/* Left: Interactive / Illustrated Gujarat Map with Pins */}
-          <div className="lg:col-span-7 bg-white rounded-[24px] border border-[#E5E3DC] p-6 md:p-10 shadow-xs relative overflow-hidden flex flex-col justify-between min-h-[460px]">
-            <div className="flex items-center justify-between text-[14px] text-[#1A1A1A]/60 mb-4 label-uppercase tracking-[0.06em]">
+          <div className="lg:col-span-7 bg-white rounded-[24px] border border-[#E5E3DC] p-5 sm:p-6 md:p-10 shadow-xs relative overflow-hidden flex flex-col justify-between sm:min-h-[460px]">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between text-[12px] sm:text-[14px] text-[#1A1A1A]/60 mb-4 label-uppercase tracking-[0.06em]">
               <span>GUJARAT OPERATING GEOGRAPHY</span>
               <span>DIRECT MANDATE TERRITORY</span>
             </div>
 
             {/* Stylized SVG Map Representation of Gujarat */}
-            <div className="relative w-full h-[320px] flex items-center justify-center">
+            <div className="relative w-full aspect-[500/360] sm:aspect-auto sm:h-[320px] flex items-center justify-center">
               <svg
                 viewBox="0 0 500 360"
-                className="w-full h-full max-h-[300px] text-[#E8E4DA] stroke-[#D0CBC0]"
+                className="w-full h-full sm:max-h-[300px] text-[#E8E4DA] stroke-[#D0CBC0]"
                 fill="currentColor"
                 strokeWidth="1.5"
               >
@@ -78,8 +78,8 @@ export default function OperatingHubs() {
                   />
                 </div>
                 <span
-                  className={`text-[14px] px-2 py-0.5 mt-1 rounded bg-white border border-[#E5E3DC] shadow-xs ${
-                    activeHub === 0 ? "text-[#111111]" : "text-[#1A1A1A]/70"
+                  className={`text-[13px] sm:text-[14px] px-2 py-0.5 mt-1 rounded bg-white border border-[#E5E3DC] shadow-xs whitespace-nowrap ${
+                    activeHub === 0 ? "text-[#111111]" : "hidden sm:block text-[#1A1A1A]/70"
                   }`}
                 >
                   Unjha (Cumin)
@@ -109,8 +109,8 @@ export default function OperatingHubs() {
                   />
                 </div>
                 <span
-                  className={`text-[14px] px-2 py-0.5 mt-1 rounded bg-white border border-[#E5E3DC] shadow-xs ${
-                    activeHub === 1 ? "text-[#111111]" : "text-[#1A1A1A]/70"
+                  className={`text-[13px] sm:text-[14px] px-2 py-0.5 mt-1 rounded bg-white border border-[#E5E3DC] shadow-xs whitespace-nowrap ${
+                    activeHub === 1 ? "text-[#111111]" : "hidden sm:block text-[#1A1A1A]/70"
                   }`}
                 >
                   Gondal &amp; Rajkot
@@ -140,8 +140,8 @@ export default function OperatingHubs() {
                   />
                 </div>
                 <span
-                  className={`text-[14px] px-2 py-0.5 mt-1 rounded bg-white border border-[#E5E3DC] shadow-xs ${
-                    activeHub === 2 ? "text-[#111111]" : "text-[#1A1A1A]/70"
+                  className={`text-[13px] sm:text-[14px] px-2 py-0.5 mt-1 rounded bg-white border border-[#E5E3DC] shadow-xs whitespace-nowrap ${
+                    activeHub === 2 ? "text-[#111111]" : "hidden sm:block text-[#1A1A1A]/70"
                   }`}
                 >
                   Ahmedabad / Sanand
@@ -171,8 +171,8 @@ export default function OperatingHubs() {
                   />
                 </div>
                 <span
-                  className={`text-[14px] px-2 py-0.5 mt-1 rounded bg-white border border-[#E5E3DC] shadow-xs ${
-                    activeHub === 3 ? "text-[#111111]" : "text-[#1A1A1A]/70"
+                  className={`text-[13px] sm:text-[14px] px-2 py-0.5 mt-1 rounded bg-white border border-[#E5E3DC] shadow-xs whitespace-nowrap ${
+                    activeHub === 3 ? "text-[#111111]" : "hidden sm:block text-[#1A1A1A]/70"
                   }`}
                 >
                   Vadodara / Dahej
@@ -180,19 +180,19 @@ export default function OperatingHubs() {
               </button>
             </div>
 
-            <div className="text-[14px] text-[#1A1A1A]/60 text-center pt-2">
-              Click any pin on the map to inspect active operations
+            <div className="text-[13px] sm:text-[14px] text-[#1A1A1A]/60 text-center pt-4 sm:pt-2">
+              Tap any pin on the map to inspect active operations
             </div>
           </div>
 
-          {/* Right: Hub List beside it */}
-          <div className="lg:col-span-5 space-y-4">
+          {/* Right: Hub List beside it (horizontal scroll on mobile) */}
+          <div className="lg:col-span-5 snap-rail lg:block lg:space-y-4">
             {hubs.map((hub, idx) => (
               <div
                 key={hub.name}
                 onClick={() => setActiveHub(idx)}
                 data-icon-trigger
-                className={`p-6 rounded-[20px] border transition-all cursor-pointer group ${
+                className={`p-5 md:p-6 rounded-[20px] border transition-all cursor-pointer group ${
                   activeHub === idx
                     ? "bg-white border-[#111111] shadow-md"
                     : "bg-white/70 border-[#E5E3DC] hover:bg-white"
@@ -206,7 +206,7 @@ export default function OperatingHubs() {
                       size={18}
                       className={activeHub === idx ? "text-[#111111]" : "text-[#1A1A1A]/60"}
                     />
-                    <h4 className="text-[20px] text-[#111111]">{hub.name}</h4>
+                    <h4 className="text-[18px] md:text-[20px] text-[#111111] leading-snug">{hub.name}</h4>
                   </div>
                   <span className="text-[14px] font-mono text-[#1A1A1A]/50">0{idx + 1}</span>
                 </div>

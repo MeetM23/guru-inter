@@ -7,17 +7,28 @@ import { Activity, ArrowRight, Calendar } from "pulsoicon-react";
 
 export default function Hero() {
   return (
-    <section className="relative w-full overflow-hidden h-auto md:h-[860px] min-h-[720px] bg-[#F7F6F2]">
+    <section className="relative w-full overflow-hidden h-auto md:h-[860px] md:min-h-[720px] bg-[#F7F6F2]">
       {/* Background Landscape Illustration */}
-      <img
-        src="/hero-bg.png"
-        alt="Industrial & Agriculture Landscape"
-        className="absolute inset-0 w-full h-full object-cover object-top opacity-90 pointer-events-none select-none z-0"
-      />
+      {/* Mobile: illustration is a framed band at the top; md+: full-bleed behind content */}
+      <div className="absolute inset-x-0 top-0 h-[330px] md:inset-0 md:h-auto z-0 pointer-events-none">
+        <img
+          src="/hero-bg.png"
+          alt="Industrial & Agriculture Landscape"
+          className="w-full h-full object-cover object-[50%_20%] md:object-top opacity-90 select-none"
+        />
+        {/* Mobile-only dissolve of the band into the page colour */}
+        <div
+          className="absolute inset-x-0 top-0 -bottom-2 md:hidden"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(247,246,242,0) 35%, rgba(247,246,242,0.85) 70%, #F7F6F2 90%, #F7F6F2 100%)",
+          }}
+        />
+      </div>
 
       {/* Overlay 1: Soft white wash halo behind the text block */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none"
+        className="absolute inset-0 z-0 pointer-events-none hidden md:block"
         style={{
           background:
             "radial-gradient(ellipse 65% 50% at 50% 50%, rgba(247,246,242,0.75) 0%, rgba(247,246,242,0) 70%)",
@@ -26,7 +37,7 @@ export default function Hero() {
 
       {/* Overlay 2: Seamless bottom dissolve into #F7F6F2 with no hard edge */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none"
+        className="absolute inset-0 z-0 pointer-events-none hidden md:block"
         style={{
           background:
             "linear-gradient(to bottom, rgba(247,246,242,0) 55%, rgba(247,246,242,0.85) 85%, #F7F6F2 100%)",
@@ -34,7 +45,7 @@ export default function Hero() {
       />
 
       {/* Content Block: centered, matching reference image positioning */}
-      <div className="relative z-10 max-w-[1040px] mx-auto px-5 text-center pt-[150px] pb-[100px] md:pt-[270px] md:pb-0 flex flex-col items-center">
+      <div className="relative z-10 max-w-[1040px] mx-auto px-5 text-center pt-[250px] pb-14 md:pt-[270px] md:pb-0 flex flex-col items-center">
         {/* a) Eyebrow badge: exact compact size matching reference image */}
         <div className="hero-animate-badge mb-5">
           <Link
@@ -49,7 +60,8 @@ export default function Hero() {
               size={13}
               className="text-[#C28F43] shrink-0"
             />
-            <span>Western India Operations · Gujarat Mandi &amp; Property Desk</span>
+            <span className="sm:hidden">Gujarat Mandi &amp; Property Desk</span>
+            <span className="hidden sm:inline">Western India Operations · Gujarat Mandi &amp; Property Desk</span>
             {/* Interactive hover arrow that glides forward when the badge is hovered */}
             <InteractiveIcon
               icon={ArrowRight}
@@ -62,11 +74,11 @@ export default function Hero() {
 
         {/* b) Headline: font size matching reference image (~58px–60px desktop) managing in exactly 2 lines */}
         <h1
-          className="hero-animate-h1 text-[#111111] tracking-[-0.015em] leading-[1.12] max-w-[1000px] mx-auto mb-4 text-center"
-          style={{ fontSize: "clamp(32px, 4.2vw, 58px)" }}
+          className="hero-animate-h1 text-[#111111] tracking-[-0.015em] leading-[1.12] max-w-[1000px] mx-auto mb-4 text-center text-balance"
+          style={{ fontSize: "clamp(30px, 4.2vw, 58px)" }}
         >
-          <span className="block whitespace-normal sm:whitespace-nowrap">Industrial real estate finance</span>
-          <span className="block whitespace-normal sm:whitespace-nowrap">&amp; bulk agro-commodity trade.</span>
+          <span className="inline sm:block whitespace-normal sm:whitespace-nowrap">Industrial real estate finance</span>{" "}
+          <span className="inline sm:block whitespace-normal sm:whitespace-nowrap">&amp; bulk <span className="whitespace-nowrap">agro-commodity</span> trade.</span>
         </h1>
 
         {/* c) Sub-copy: 16.5px, max-width 620px, breaking into 3 clean lines matching reference */}
@@ -77,10 +89,10 @@ export default function Hero() {
         </p>
 
         {/* d) CTA: Single black pill button matching reference image */}
-        <div className="hero-animate-cta flex flex-col items-center">
+        <div className="hero-animate-cta flex flex-col items-center w-full sm:w-auto">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-[#333333] text-white text-[16px] px-7 py-3.5 rounded-full transition-colors duration-150 min-h-[44px] cursor-pointer shadow-sm group"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#111111] hover:bg-[#333333] text-white text-[16px] px-7 py-3.5 rounded-full transition-colors duration-150 min-h-[44px] cursor-pointer shadow-sm group"
           >
             {/* Interactive calendar icon that flips/lifts its rings on button hover */}
             <InteractiveIcon

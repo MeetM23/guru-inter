@@ -50,7 +50,7 @@ export default function PropertyFinancePage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#F7F6F2]">
+    <main className="min-h-screen flex flex-col bg-[#F7F6F2] overflow-x-clip">
       <Navbar />
       <ShortHero
         breadcrumb="Property Finance & Possession"
@@ -59,9 +59,9 @@ export default function PropertyFinancePage() {
       />
 
       {/* 1. Services Grid (8 Services) */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14">
+          <div className="mb-9 md:mb-14">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               MANDATE DESK SERVICES
             </span>
@@ -73,7 +73,7 @@ export default function PropertyFinancePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="snap-rail md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
             {propertyServices.map((svc) => (
               <div
                 key={svc.id}
@@ -105,9 +105,9 @@ export default function PropertyFinancePage() {
       </section>
 
       {/* 2. "How a mandate works" (4-Step Process) */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14">
+          <div className="mb-9 md:mb-14">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               MANDATE WORKFLOW
             </span>
@@ -119,11 +119,11 @@ export default function PropertyFinancePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+          <div className="snap-rail md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 relative">
             {propertyProcess.map((step) => (
               <div
                 key={step.step}
-                className="bg-white rounded-[24px] border border-[#E5E3DC] p-8 flex flex-col justify-between"
+                className="bg-white rounded-[24px] border border-[#E5E3DC] p-6 md:p-8 flex flex-col justify-between"
               >
                 <div>
                   <span className="text-[26px] text-[#111111]/40 block mb-4 font-mono">
@@ -143,7 +143,7 @@ export default function PropertyFinancePage() {
       </section>
 
       {/* 3. Who We Work With */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5">
@@ -192,7 +192,7 @@ export default function PropertyFinancePage() {
       </section>
 
       {/* 4. Documents Checklist */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="bg-[#EFECE6] border border-[#E0DCD3] rounded-[24px] p-8 md:p-14">
             <div className="max-w-[800px] mb-8">
@@ -238,9 +238,9 @@ export default function PropertyFinancePage() {
       </section>
 
       {/* 5. FAQ Accordion (6 Questions) */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2] border-b border-[#E5E3DC]/80">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
-          <div className="mb-14 text-center max-w-[700px] mx-auto">
+          <div className="mb-9 md:mb-14 text-center max-w-[700px] mx-auto">
             <span className="text-[16px] label-uppercase text-[#1A1A1A]/60 tracking-[0.06em] block mb-3">
               QUESTIONS &amp; ANSWERS
             </span>
@@ -290,7 +290,7 @@ export default function PropertyFinancePage() {
       </section>
 
       {/* 6. Closing CTA -> /contact?division=property */}
-      <section className="py-[88px] md:py-[120px] bg-[#F7F6F2]">
+      <section className="py-14 md:py-[120px] bg-[#F7F6F2]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="bg-[#111111] rounded-[32px] text-white p-8 md:p-16 text-center">
             <div className="max-w-[720px] mx-auto">
