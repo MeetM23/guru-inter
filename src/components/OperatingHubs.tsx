@@ -185,8 +185,8 @@ export default function OperatingHubs() {
             </div>
           </div>
 
-          {/* Right: Hub List beside it */}
-          <div className="lg:col-span-5 space-y-3 md:space-y-4">
+          {/* Right: Hub List beside it (horizontal scroll on mobile) */}
+          <div className="lg:col-span-5 snap-rail lg:block lg:space-y-4">
             {hubs.map((hub, idx) => (
               <div
                 key={hub.name}

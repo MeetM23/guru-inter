@@ -43,6 +43,7 @@ export default function Navbar() {
     { label: "About", href: "/about" },
     { label: "Property Finance", href: "/property-finance" },
     { label: "Agro Commodities", href: "/agro-commodities" },
+    { label: "Metal Scrap", href: "/metal-scrap" },
     { label: "Contact", href: "/contact" },
   ];
 
