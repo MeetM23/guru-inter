@@ -110,23 +110,31 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Sourcing Hubs */}
+          {/* Column 4: Metal Scrap */}
           <div>
             <h4 className="text-[12px] sm:text-[16px] text-white/55 tracking-[0.08em] sm:tracking-[0.06em] uppercase mb-3 sm:mb-5">
-              Operating Hubs
+              Metal Scrap
             </h4>
             <ul className="text-[15px] sm:text-[17px] leading-[1.35] sm:leading-[2] space-y-3 sm:space-y-0 text-white/90">
               <li>
-                <span className="text-white/85">Gujarat Industrial Estates</span>
+                <Link href="/metal-scrap#hms-1-2" className="hover:text-white transition-colors block">
+                  HMS 1 &amp; 2 Iron Scrap
+                </Link>
               </li>
               <li>
-                <span className="text-white/85">APMC Mandi Unjha</span>
+                <Link href="/metal-scrap#ms-crc-turning" className="hover:text-white transition-colors block">
+                  MS CRCA &amp; Turnings
+                </Link>
               </li>
               <li>
-                <span className="text-white/85">Gondal &amp; Rajkot Yards</span>
+                <Link href="/metal-scrap#millberry-copper" className="hover:text-white transition-colors block">
+                  Millberry Copper Wire
+                </Link>
               </li>
               <li>
-                <span className="text-white/85">Pan-India Logistics</span>
+                <Link href="/metal-scrap#birch-cliff-copper" className="hover:text-white transition-colors block">
+                  Birch / Cliff Copper
+                </Link>
               </li>
             </ul>
           </div>

@@ -15,7 +15,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col bg-[#F7F6F2] overflow-x-hidden">
+    <main className="min-h-screen flex flex-col bg-[#F7F6F2] overflow-x-clip">
       {/* 1. Hero (bigger, as in Part 2) */}
       <Navbar />
       <Hero />

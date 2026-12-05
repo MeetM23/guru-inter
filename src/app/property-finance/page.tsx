@@ -50,7 +50,7 @@ export default function PropertyFinancePage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#F7F6F2]">
+    <main className="min-h-screen flex flex-col bg-[#F7F6F2] overflow-x-clip">
       <Navbar />
       <ShortHero
         breadcrumb="Property Finance & Possession"
@@ -119,7 +119,7 @@ export default function PropertyFinancePage() {
             </h2>
           </div>
 
-          <div className="snap-rail md:grid md:grid-cols-4 md:gap-6 relative">
+          <div className="snap-rail md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 relative">
             {propertyProcess.map((step) => (
               <div
                 key={step.step}

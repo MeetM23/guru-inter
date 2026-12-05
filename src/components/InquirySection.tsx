@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import InteractiveIcon from "./ui/InteractiveIcon";
-import { ArrowUpRight, MessageCircle, ArrowRight, Building2, Scale } from "pulsoicon-react";
+import { ArrowUpRight, MessageCircle, ArrowRight, Building2, Scale, Layers } from "pulsoicon-react";
 
 interface InquirySectionProps {
-  defaultDivision?: "property" | "agro";
+  defaultDivision?: "property" | "agro" | "metal";
   isFullPage?: boolean;
 }
 
@@ -14,7 +14,7 @@ export default function InquirySection({
   defaultDivision = "property",
   isFullPage = false,
 }: InquirySectionProps) {
-  const [division, setDivision] = useState<"property" | "agro">(defaultDivision);
+  const [division, setDivision] = useState<"property" | "agro" | "metal">(defaultDivision);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
@@ -30,7 +30,12 @@ export default function InquirySection({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const selectedDiv = division === "property" ? "Property & Finance" : "Agro Commodities";
+    const selectedDiv =
+      division === "property"
+        ? "Property & Finance"
+        : division === "agro"
+          ? "Agro Commodities"
+          : "Iron & Copper Metal Scrap";
     const text = encodeURIComponent(
       `*Guru International - Inquiry*\n` +
         `• Name: ${name || "N/A"}\n` +
@@ -118,11 +123,11 @@ export default function InquirySection({
                   <label className="block text-[16px] text-[#1A1A1A]/75 mb-2.5">
                     Choose your division
                   </label>
-                  <div className="grid grid-cols-2 gap-1.5 sm:gap-3 p-1.5 bg-[#E2DED5] rounded-full">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2 p-1.5 bg-[#E2DED5] rounded-[20px] sm:rounded-full">
                     <button
                       type="button"
                       onClick={() => setDivision("property")}
-                      className={`h-[48px] rounded-full text-[16px] transition-all min-h-[44px] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-[14px] sm:text-[16px] leading-tight px-1 ${
+                      className={`h-[48px] rounded-full transition-all min-h-[44px] flex items-center justify-center gap-1.5 cursor-pointer text-[14px] sm:text-[15px] leading-tight px-2 ${
                         division === "property"
                           ? "bg-white text-[#111111] shadow-xs"
                           : "text-[#1A1A1A]/70 hover:text-[#111111]"
@@ -132,14 +137,14 @@ export default function InquirySection({
                         icon={Building2}
                         mode="active"
                         active={division === "property"}
-                        size={17}
+                        size={16}
                       />
                       <span>Property &amp; Finance</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setDivision("agro")}
-                      className={`h-[48px] rounded-full text-[16px] transition-all min-h-[44px] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-[14px] sm:text-[16px] leading-tight px-1 ${
+                      className={`h-[48px] rounded-full transition-all min-h-[44px] flex items-center justify-center gap-1.5 cursor-pointer text-[14px] sm:text-[15px] leading-tight px-2 ${
                         division === "agro"
                           ? "bg-white text-[#111111] shadow-xs"
                           : "text-[#1A1A1A]/70 hover:text-[#111111]"
@@ -149,9 +154,26 @@ export default function InquirySection({
                         icon={Scale}
                         mode="active"
                         active={division === "agro"}
-                        size={17}
+                        size={16}
                       />
                       <span>Agro Commodities</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDivision("metal")}
+                      className={`h-[48px] rounded-full transition-all min-h-[44px] flex items-center justify-center gap-1.5 cursor-pointer text-[14px] sm:text-[15px] leading-tight px-2 ${
+                        division === "metal"
+                          ? "bg-white text-[#111111] shadow-xs"
+                          : "text-[#1A1A1A]/70 hover:text-[#111111]"
+                      }`}
+                    >
+                      <InteractiveIcon
+                        icon={Layers}
+                        mode="active"
+                        active={division === "metal"}
+                        size={16}
+                      />
+                      <span>Metal Scrap</span>
                     </button>
                   </div>
                 </div>
@@ -226,7 +248,9 @@ export default function InquirySection({
                     placeholder={
                       division === "property"
                         ? "Asset type, location, loan amount, or tender mandate details..."
-                        : "Commodity (Cumin, Urad, Tuwar), grade, volume required, destination..."
+                        : division === "agro"
+                          ? "Commodity (Cumin, Urad, Tuwar), grade, volume required, destination..."
+                          : "Metal grade (HMS 1/2, CRCA, Millberry, Birch/Cliff), tonnage, location..."
                     }
                     className="w-full p-4 rounded-[14px] bg-white border border-[#D5D0C5] text-[18px] text-[#1A1A1A] placeholder-[#1A1A1A]/40 focus:outline-none focus:border-[#111111] transition-colors resize-none"
                   />

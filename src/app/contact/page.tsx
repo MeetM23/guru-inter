@@ -23,7 +23,8 @@ import {
 function ContactFormWrapper() {
   const searchParams = useSearchParams();
   const divParam = searchParams.get("division");
-  const defaultDiv = divParam === "agro" ? "agro" : "property";
+  const defaultDiv =
+    divParam === "agro" ? "agro" : divParam === "metal" ? "metal" : "property";
 
   return <InquirySection defaultDivision={defaultDiv} isFullPage={true} />;
 }
@@ -32,7 +33,7 @@ export default function ContactPage() {
   const { company, hubs, contact } = siteContent;
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#F7F6F2]">
+    <main className="min-h-screen flex flex-col bg-[#F7F6F2] overflow-x-clip">
       <Navbar />
       <ShortHero
         breadcrumb="Contact the Desk"

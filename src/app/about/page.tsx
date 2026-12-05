@@ -20,7 +20,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#F7F6F2]">
+    <main className="min-h-screen flex flex-col bg-[#F7F6F2] overflow-x-clip">
       <Navbar />
       <ShortHero
         breadcrumb="About"
@@ -125,7 +125,7 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="snap-rail md:grid md:grid-cols-5 md:gap-6 relative">
+          <div className="snap-rail-lg lg:grid lg:grid-cols-5 lg:gap-6 relative">
             {about.milestones.map((milestone, idx) => (
               <div
                 key={milestone.title}

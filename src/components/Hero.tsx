@@ -18,10 +18,10 @@ export default function Hero() {
         />
         {/* Mobile-only dissolve of the band into the page colour */}
         <div
-          className="absolute inset-0 md:hidden"
+          className="absolute inset-x-0 top-0 -bottom-2 md:hidden"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(247,246,242,0) 45%, rgba(247,246,242,0.9) 85%, #F7F6F2 100%)",
+              "linear-gradient(to bottom, rgba(247,246,242,0) 35%, rgba(247,246,242,0.85) 70%, #F7F6F2 90%, #F7F6F2 100%)",
           }}
         />
       </div>

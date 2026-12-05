@@ -28,7 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${varelaRound.variable} ${varelaRound.className} antialiased`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${varelaRound.variable} ${varelaRound.className} antialiased`}
+    >
       <body className={`min-h-screen bg-[#F7F6F2] text-[#1A1A1A] flex flex-col ${varelaRound.className}`}>
         {children}
       </body>

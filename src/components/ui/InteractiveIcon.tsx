@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import type { IconHandle, PulsoIcon, BaseIconProps } from "pulsoicon-react";
 
 export type IconAnimationMode = "hover" | "loop" | "infinite" | "active" | "static";
@@ -14,6 +14,9 @@ export interface InteractiveIconProps extends BaseIconProps {
   active?: boolean;
   className?: string;
 }
+
+const TRIGGER_SELECTOR =
+  'button, a, label, summary, [role="button"], [role="menuitem"], [role="tab"], [role="link"], [data-icon-trigger]';
 
 /**
  * InteractiveIcon wraps PulsoIcon with explicit interaction modes:
@@ -35,24 +38,70 @@ export default function InteractiveIcon({
   ...rest
 }: InteractiveIconProps) {
   const iconRef = useRef<IconHandle>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const wrapperRef = useRef<HTMLSpanElement>(null);
+  const isMountedRef = useRef(false);
+  const prevActiveRef = useRef(active);
+
+  useEffect(() => {
+    const mountTimer = setTimeout(() => {
+      isMountedRef.current = true;
+    }, 60);
+    return () => {
+      isMountedRef.current = false;
+      clearTimeout(mountTimer);
+    };
+  }, []);
+
+  // Safe hover/focus listener (prevents uncaught controls.start() rejections on unmount/transition)
+  useEffect(() => {
+    if (mode !== "hover") return;
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+
+    const trigger = wrapper.closest(TRIGGER_SELECTOR) ?? wrapper;
+    const handleEnter = () => {
+      if (!isMountedRef.current) return;
+      Promise.resolve(iconRef.current?.startAnimation?.()).catch(() => {});
+    };
+    const handleLeave = () => {
+      if (!isMountedRef.current) return;
+      Promise.resolve(iconRef.current?.stopAnimation?.()).catch(() => {});
+    };
+
+    trigger.addEventListener("pointerenter", handleEnter);
+    trigger.addEventListener("pointerleave", handleLeave);
+    trigger.addEventListener("focusin", handleEnter);
+    trigger.addEventListener("focusout", handleLeave);
+
+    return () => {
+      trigger.removeEventListener("pointerenter", handleEnter);
+      trigger.removeEventListener("pointerleave", handleLeave);
+      trigger.removeEventListener("focusin", handleEnter);
+      trigger.removeEventListener("focusout", handleLeave);
+    };
+  }, [mode]);
 
   // Periodic Loop effect (calm, editorial pulse)
   useEffect(() => {
     if (mode !== "loop") return;
 
-    let isMounted = true;
-    let timer: NodeJS.Timeout;
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout>;
 
     const runLoop = async () => {
-      while (isMounted) {
-        if (iconRef.current?.startAnimation) {
+      await new Promise((r) => {
+        timer = setTimeout(r, 150);
+      });
+
+      while (alive) {
+        if (isMountedRef.current && iconRef.current?.startAnimation) {
           try {
             await iconRef.current.startAnimation();
           } catch {
             // gracefully ignore if cancelled
           }
         }
+        if (!alive) break;
         await new Promise((r) => {
           timer = setTimeout(r, intervalMs);
         });
@@ -62,7 +111,7 @@ export default function InteractiveIcon({
     runLoop();
 
     return () => {
-      isMounted = false;
+      alive = false;
       clearTimeout(timer);
     };
   }, [mode, intervalMs]);
@@ -71,18 +120,23 @@ export default function InteractiveIcon({
   useEffect(() => {
     if (mode !== "infinite") return;
 
-    let isMounted = true;
-    let timer: NodeJS.Timeout;
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout>;
 
     const runInfinite = async () => {
-      while (isMounted) {
-        if (iconRef.current?.startAnimation) {
+      await new Promise((r) => {
+        timer = setTimeout(r, 150);
+      });
+
+      while (alive) {
+        if (isMountedRef.current && iconRef.current?.startAnimation) {
           try {
             await iconRef.current.startAnimation();
           } catch {
             // ignore
           }
         }
+        if (!alive) break;
         await new Promise((r) => {
           timer = setTimeout(r, 600);
         });
@@ -92,16 +146,20 @@ export default function InteractiveIcon({
     runInfinite();
 
     return () => {
-      isMounted = false;
+      alive = false;
       clearTimeout(timer);
     };
   }, [mode]);
 
-  // Active state-driven trigger
+  // Active state-driven trigger (never fires synchronously on initial mount)
   useEffect(() => {
-    if (mode === "active") {
-      setIsPlaying(active);
-    }
+    if (mode !== "active") return;
+    if (prevActiveRef.current === active) return;
+    prevActiveRef.current = active;
+
+    if (!isMountedRef.current) return;
+    const fn = active ? iconRef.current?.startAnimation : iconRef.current?.stopAnimation;
+    Promise.resolve(fn?.()).catch(() => {});
   }, [mode, active]);
 
   if (mode === "static") {
@@ -117,8 +175,8 @@ export default function InteractiveIcon({
     );
   }
 
-  if (mode === "loop" || mode === "infinite") {
-    return (
+  return (
+    <span ref={wrapperRef} className="inline-flex items-center justify-center shrink-0">
       <IconComponent
         ref={iconRef}
         autoAnimated={false}
@@ -128,32 +186,6 @@ export default function InteractiveIcon({
         className={className}
         {...rest}
       />
-    );
-  }
-
-  if (mode === "active") {
-    return (
-      <IconComponent
-        autoAnimated={false}
-        play={isPlaying}
-        size={size}
-        color={color}
-        strokeWidth={strokeWidth}
-        className={className}
-        {...rest}
-      />
-    );
-  }
-
-  // mode="hover": native pulsoicon automatic trigger on closest button/link/container
-  return (
-    <IconComponent
-      autoAnimated={true}
-      size={size}
-      color={color}
-      strokeWidth={strokeWidth}
-      className={className}
-      {...rest}
-    />
+    </span>
   );
 }
